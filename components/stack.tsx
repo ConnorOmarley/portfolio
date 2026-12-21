@@ -1,34 +1,36 @@
 "use client"
 
 import { useState } from 'react'
+import Image from 'next/image'
 
 interface Tech {
   name: string
   category: 'backend' | 'frontend' | 'tools'
   color: string
+  icon: string
 }
 
 const technologies: Tech[] = [
   // Backend
-  { name: 'Node.js', category: 'backend', color: '#339933' },
-  { name: 'NestJS', category: 'backend', color: '#E0234E' },
-  { name: 'TypeScript', category: 'backend', color: '#3178C6' },
-  { name: 'PostgreSQL', category: 'backend', color: '#4169E1' },
-  { name: 'Redis', category: 'backend', color: '#DC382D' },
-  { name: 'Docker', category: 'backend', color: '#2496ED' },
-  { name: 'AWS', category: 'backend', color: '#FF9900' },
+  { name: 'Node.js', category: 'backend', color: '#339933', icon: '/icons/nodejs.svg' },
+  { name: 'NestJS', category: 'backend', color: '#E0234E', icon: '/icons/nestjs.svg' },
+  { name: 'TypeScript', category: 'backend', color: '#3178C6', icon: '/icons/typescript.svg' },
+  { name: 'PostgreSQL', category: 'backend', color: '#4169E1', icon: '/icons/postgresql.svg' },
+  { name: 'Redis', category: 'backend', color: '#DC382D', icon: '/icons/redis.svg' },
+  { name: 'Docker', category: 'backend', color: '#2496ED', icon: '/icons/docker.svg' },
+  { name: 'AWS', category: 'backend', color: '#FF9900', icon: '/icons/aws.svg' },
   // Frontend
-  { name: 'React', category: 'frontend', color: '#61DAFB' },
-  { name: 'Next.js', category: 'frontend', color: '#ffffff' },
-  { name: 'HTML5', category: 'frontend', color: '#E34F26' },
-  { name: 'CSS3', category: 'frontend', color: '#1572B6' },
-  { name: 'JavaScript', category: 'frontend', color: '#F7DF1E' },
-  { name: 'PHP', category: 'frontend', color: '#777BB4' },
+  { name: 'React', category: 'frontend', color: '#61DAFB', icon: '/icons/react.svg' },
+  { name: 'Next.js', category: 'frontend', color: '#ffffff', icon: '/icons/nextjs.svg' },
+  { name: 'HTML5', category: 'frontend', color: '#E34F26', icon: '/icons/html5.svg' },
+  { name: 'CSS3', category: 'frontend', color: '#1572B6', icon: '/icons/css3.svg' },
+  { name: 'JavaScript', category: 'frontend', color: '#F7DF1E', icon: '/icons/javascript.svg' },
+  { name: 'PHP', category: 'frontend', color: '#777BB4', icon: '/icons/php.svg' },
   // Tools
-  { name: 'Git', category: 'tools', color: '#F05032' },
-  { name: 'GitHub', category: 'tools', color: '#ffffff' },
-  { name: 'MySQL', category: 'tools', color: '#4479A1' },
-  { name: 'VS Code', category: 'tools', color: '#007ACC' },
+  { name: 'Git', category: 'tools', color: '#F05032', icon: '/icons/git.svg' },
+  { name: 'GitHub', category: 'tools', color: '#ffffff', icon: '/icons/github.svg' },
+  { name: 'MySQL', category: 'tools', color: '#4479A1', icon: '/icons/mysql.svg' },
+  { name: 'VS Code', category: 'tools', color: '#007ACC', icon: '/icons/vscode.svg' },
 ]
 
 const categories = [
@@ -94,16 +96,16 @@ export function Stack() {
               <div 
                 className="w-12 h-12 rounded-lg flex items-center justify-center mb-3 transition-all duration-300 group-hover:scale-110"
                 style={{ 
-                  backgroundColor: `${tech.color}20`,
-                  boxShadow: `0 0 20px ${tech.color}00`,
+                  backgroundColor: `${tech.color}18`,
                 }}
               >
-                <span 
-                  className="text-2xl font-bold font-mono"
-                  style={{ color: tech.color }}
-                >
-                  {tech.name.charAt(0)}
-                </span>
+                <Image
+                  src={tech.icon}
+                  alt={tech.name}
+                  width={30}
+                  height={30}
+                  className="object-contain"
+                />
               </div>
               <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors text-center">
                 {tech.name}
