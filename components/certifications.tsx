@@ -6,29 +6,36 @@ interface Certification {
   credentialUrl?: string
   title: string
   issuer: string
-  status: 'completed' | 'in-progress'
+  label: string
+  dateLabel?: string
+  date?: string
+  expiresAt?: string
   hours?: number
-  totalHours?: number
   description: string
   color: string
 }
 
 const certifications: Certification[] = [
   {
-    title: 'AWS re/Start Graduate',
-    issuer: 'Amazon Web Services Training and Certification · Instituto Aliança com o Adolescente',
-    status: 'completed',
-    hours: 335,
-    totalHours: 335,
-    credentialUrl: 'https://www.credly.com/badges/edc0a699-f76d-42cd-b9a8-3d1f4cd9528e/public_url',
-    description: 'Programa de formação em computação em nuvem com laboratórios práticos, concluído em out. de 2026. Curso de extensão universitária certificado pela Universidade Estadual do Ceará (UECE).',
+    title: 'AWS Certified Cloud Practitioner',
+    issuer: 'Amazon Web Services (AWS)',
+    label: 'Certificado',
+    date: '20/12/2026',
+    expiresAt: '20/12/2029',
+    credentialUrl: 'https://www.credly.com/badges/977b1e60-656c-4c9f-ab81-8a462aa7b8d8/public_url',
+    hours: 344,
+    description: 'Certificação de nível fundamental que valida o conhecimento dos conceitos essenciais de cloud computing e dos serviços da AWS.',
     color: '#FF9900',
   },
   {
-    title: 'AWS Certified Cloud Practitioner',
-    issuer: 'Amazon Web Services',
-    status: 'in-progress',
-    description: 'Certificação fundamental de cloud computing. Em preparação para a prova.',
+    title: 'AWS re/Start Graduate',
+    issuer: 'Amazon Web Services Training and Certification · Instituto Aliança com o Adolescente',
+    label: 'Concluído',
+    dateLabel: 'Concluído em',
+    date: '23/10/2026',
+    credentialUrl: 'https://www.credly.com/badges/edc0a699-f76d-42cd-b9a8-3d1f4cd9528e/public_url',
+    hours: 335,
+    description: 'Programa de formação em computação em nuvem com laboratórios práticos, concluído em out. de 2026. Curso de extensão universitária certificado pela Universidade Estadual do Ceará (UECE).',
     color: '#FF9900',
   },
 ]
@@ -91,51 +98,27 @@ export function Certifications() {
                     <h3 className="text-xl font-bold text-foreground">
                       {cert.title}
                     </h3>
-                    {cert.status === 'completed' ? (
-                      <span className="px-2 py-1 bg-emerald-500/20 text-emerald-400 text-xs rounded-full flex items-center gap-1">
-                        <CheckCircle2 size={12} />
-                        Concluído
-                      </span>
-                    ) : (
-                      <span className="px-2 py-1 bg-amber-500/20 text-amber-400 text-xs rounded-full">
-                        Em preparação
-                      </span>
-                    )}
+                    <span className="px-2 py-1 bg-emerald-500/20 text-emerald-400 text-xs rounded-full flex items-center gap-1">
+                      <CheckCircle2 size={12} />
+                      {cert.label}
+                    </span>
                   </div>
                   
                   <p className="text-accent text-sm mb-3">{cert.issuer}</p>
                   <p className="text-muted-foreground text-sm mb-4">{cert.description}</p>
 
-                  {/* Progress (só para quem tem carga horária) */}
-                  {cert.hours !== undefined && cert.totalHours !== undefined && (
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span className="text-muted-foreground">Progresso</span>
-                      <span className="text-foreground font-medium">
-                        {cert.hours}h de {cert.totalHours}h
-                      </span>
-                    </div>
-                    <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                      <div 
-                        className="h-full rounded-full transition-all duration-500"
-                        style={{ 
-                          width: `${(cert.hours / cert.totalHours) * 100}%`,
-                          backgroundColor: cert.color,
-                        }}
-                      />
-                    </div>
-                    <p className="text-xs text-muted-foreground text-right">
-                      {Math.round((cert.hours / cert.totalHours) * 100)}% concluído
-                    </p>
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground mb-3">
+                    {cert.date && <span>{cert.dateLabel ?? 'Aprovado em'} {cert.date}</span>}
+                    {cert.expiresAt && <span>Válida até {cert.expiresAt}</span>}
+                    {cert.hours && <span>{cert.hours}h de preparação</span>}
                   </div>
-                  )}
 
                   {cert.credentialUrl && (
                     <a
                       href={cert.credentialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 mt-5 px-4 py-2 rounded-md border border-accent/50 text-accent text-sm font-medium hover:bg-accent/10 transition-colors"
+                      className="inline-flex items-center gap-2 mt-2 px-4 py-2 rounded-md border border-accent/50 text-accent text-sm font-medium hover:bg-accent/10 transition-colors"
                     >
                       <ExternalLink size={16} />
                       Ver certificado
