@@ -1,6 +1,6 @@
 "use client"
 
-import { Github, Linkedin, Instagram, Heart } from 'lucide-react'
+import { Github, Linkedin, Heart } from 'lucide-react'
 
 const socialLinks = [
   {
@@ -12,11 +12,6 @@ const socialLinks = [
     icon: Linkedin,
     href: 'https://linkedin.com/in/carlos-mchagas',
     label: 'LinkedIn',
-  },
-  {
-    icon: Instagram,
-    href: 'https://instagram.com/connoromarley01',
-    label: 'Instagram',
   },
 ]
 

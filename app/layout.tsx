@@ -21,8 +21,8 @@ const syne = Syne({
 
 export const metadata: Metadata = {
   title: 'Carlos Alberto | Full Stack Developer',
-  description: 'Desenvolvedor Full Stack Júnior em Recife, PE. Especializado em Node.js, React, TypeScript e AWS. Disponível para estágio e projetos freelance.',
-  keywords: ['desenvolvedor', 'full stack', 'react', 'node.js', 'typescript', 'recife', 'freelancer'],
+  description: 'Desenvolvedor Full Stack Júnior em Recife, PE. Trabalha com JavaScript, Node.js e PHP em projetos, e estuda Python, MySQL, Docker e versionamento no GitHub. Disponível para estágio e projetos freelance.',
+  keywords: ['desenvolvedor', 'full stack', 'node.js', 'php', 'javascript', 'banco de dados', 'python', 'docker', 'github', 'recife', 'freelancer'],
   authors: [{ name: 'Carlos Alberto' }],
   openGraph: {
     title: 'Carlos Alberto | Full Stack Developer',
