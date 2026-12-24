@@ -4,8 +4,8 @@ Os ícones desta pasta foram baixados somente para uso neste portfólio.
 
 ## Devicon
 
-Ícones: `css3.svg`, `docker.svg`, `git.svg`, `html5.svg`, `javascript.svg`,
-`mysql.svg`, `nodejs.svg`, `php.svg`, `python.svg`, `sqlite.svg`.
+Ícones: `css3.svg`, `docker.svg`, `figma.svg`, `git.svg`, `html5.svg`,
+`javascript.svg`, `mysql.svg`, `nodejs.svg`, `php.svg`, `python.svg`, `sqlite.svg`.
 
 Fonte: https://devicon.dev/ — Licença MIT.
 https://github.com/devicons/devicon/blob/master/LICENSE

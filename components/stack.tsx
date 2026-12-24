@@ -18,6 +18,7 @@ const usedInProjects: Tech[] = [
   { name: 'Express', color: '#ffffff', icon: '/icons/express.svg' },
   { name: 'MySQL', color: '#4479A1', icon: '/icons/mysql.svg' },
   { name: 'SQLite', color: '#0b7fcc', icon: '/icons/sqlite.svg' },
+  { name: 'Figma', color: '#F24E1E', icon: '/icons/figma.svg' },
 ]
 
 const studying: Tech[] = [
