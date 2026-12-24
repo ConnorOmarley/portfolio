@@ -5,7 +5,7 @@ import { GraduationCap, Clock, MapPin, Briefcase } from 'lucide-react'
 const stats = [
   {
     icon: GraduationCap,
-    label: '4º Período ADS',
+    label: '5º Período ADS',
     description: 'UNIBRA',
   },
   {
@@ -43,8 +43,9 @@ export function About() {
               <span className="gradient-text">código</span>
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed mb-6">
-              Desenvolvedor Full Stack Júnior com foco em construir soluções escaláveis e 
-              eficientes utilizando tecnologias modernas do ecossistema JavaScript/TypeScript.
+              Desenvolvedor Full Stack Júnior com foco em sistemas web e banco de dados,
+              utilizando JavaScript, Node.js e PHP em projetos e estudando Python, MySQL,
+              Docker e versionamento no GitHub.
             </p>
             <p className="text-muted-foreground text-lg leading-relaxed mb-6">
               Formação em Análise e Desenvolvimento de Sistemas pela UNIBRA, com visão 

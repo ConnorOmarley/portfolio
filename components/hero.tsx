@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from 'react'
-import { MapPin, Github, Linkedin, Instagram } from 'lucide-react'
+import { MapPin, Github, Linkedin } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Particles } from '@/components/particles'
 
@@ -133,15 +133,6 @@ export function Hero() {
               aria-label="LinkedIn"
             >
               <Linkedin size={24} />
-            </a>
-            <a
-              href="https://instagram.com/connoromarley01"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-accent transition-colors"
-              aria-label="Instagram"
-            >
-              <Instagram size={24} />
             </a>
           </div>
         </div>

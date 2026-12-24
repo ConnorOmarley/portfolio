@@ -13,7 +13,7 @@ const services = [
   {
     icon: Settings,
     title: 'Sistemas Web',
-    description: 'Desenvolvimento de sistemas web com Node.js, React e banco de dados.',
+    description: 'Desenvolvimento de sistemas web com Node.js, PHP e banco de dados.',
     features: ['Painéis administrativos', 'APIs RESTful', 'Integrações', 'Automações'],
   },
   {
